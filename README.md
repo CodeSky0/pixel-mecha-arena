@@ -6,7 +6,7 @@
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
 ![js](https://img.shields.io/badge/JavaScript-100%25-yellow)
-![size](https://img.shields.io/github/size/CodeSky0/pixel-mecha-arena/index.html?label=size)
+![size](https://img.shields.io/badge/single--file-orange)
 
 <!-- 在这里插入游戏截图或 GIF -->
 <!-- ![demo](./docs/demo.gif) -->
@@ -58,3 +58,65 @@ open index.html        # macOS；Windows 直接双击文件
 
 # 方式三：任意静态服务器
 npx serve .
+```
+
+## 🏗️ 技术实现 Architecture
+
+单文件（`index.html` 内嵌 `<script>`），内部模块划分：
+
+```
+CONFIG        常量 / 机甲调色板与属性 / 招式帧数据（前摇·判定·后摇）
+AUDIO         WebAudio 合成器（振荡器 + 噪声包络）
+SCENE         主题化场景：天空色带·抖动过渡 / 城市剪影 / 地面，离屏预渲染
+PARTICLES     火花 / 碎片 / 烟雾 / 飘字 / 雨
+MECH RENDER   drawMech() 调度器 → 程序化像素纸娃娃 or 精灵图渲染
+FIGHTER       Fighter 类：状态机 + 连招 chain / 输入缓冲 / 属性倍率
+COMBAT        命中判定 / 格挡结算 / 连击伤害递减 / KO / 能量炮
+AI            决策计时器式 AI（距离判断 + 举盾反应 + 难度成长）
+TOURNAMENT    8 强单败淘汰：种子 / 模拟 / 晋级 / 冠军结算
+GAME FSM      title → intro → fight → ko → end，含锦标赛分支
+MAIN LOOP     rAF 主循环：顿帧冻结 → update → render → syncHUD
+```
+
+**关键技术点**：
+
+- 内部分辨率 512×288，`image-rendering: pixelated` 放大，像素格 P=3
+- 角色为「程序化像素纸娃娃」：矩形部件按状态机切换姿态，刀刃用 Bresenham 像素线绘制
+- 打击感五件套：hit-stop 顿帧、屏幕震动、白闪、火花粒子、伤害飘字
+- 命中判定为矩形 AABB，按招式帧数据分「前摇 / 判定 / 后摇」三阶段
+
+## 🎨 自定义 Customization
+
+### 换成真实美术（精灵图）
+
+`drawMech()` 已内置精灵图渲染通道，准备一张按状态分行、每格 48×48、脚底居中对齐的 PNG，在控制台或代码里调用：
+
+```js
+loadSpriteSheet('mechs.png', 48, 48);
+```
+
+行布局见代码中 `SHEET_ROWS`（idle / walk / attackL / attackH / block / hit / special / win）。加载失败会自动回退程序化渲染。
+
+### 新增机甲
+
+在 `PALETTES` 数组追加一项即可（含配色与攻 / 速 / 血属性）：
+
+```js
+{name:'新机甲', en:'NEW-0', body:'#xxx', dark:'#xxx', light:'#xxx',
+ frame:'#xxx', visor:'#xxx', glow:'#xxx', power:1.0, speed:1.0, hp:100, desc:'描述'}
+```
+
+### 新增竞技场主题
+
+在 `THEMES` 数组追加主题对象（天空色带、城市配色、地面条纹、是否下雨等字段），调用 `applyTheme(n)` 切换。
+
+## 🗺️ Roadmap
+
+- [ ] 空中连段与受身（tech recovery）
+- [ ] 更多竞技场（雪地 / 熔炉）
+- [ ] 锦标赛存档与排行榜（localStorage）
+- [ ] 移动端触屏虚拟按键
+
+## 📄 License
+
+[MIT](./LICENSE) © CodeSky0
