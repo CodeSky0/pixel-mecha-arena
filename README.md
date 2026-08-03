@@ -11,8 +11,8 @@
 <!-- 在这里插入游戏截图或 GIF -->
 <!-- ![demo](./docs/demo.gif) -->
 
-🎮 **在线试玩 / Play Online**：https://CodeSky0.github.io/pixel-mecha-arena/
-
+🎮 **在线试玩 / Play Online**：[https://CodeSky0.github.io/pixel-mecha-arena/
+](https://pixel-mecha-arena.cosky.top/)
 ---
 
 ## ✨ 特性 Features
