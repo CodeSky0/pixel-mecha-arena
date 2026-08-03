@@ -5,8 +5,8 @@
 > 纯原生 JavaScript + Canvas 实现的像素风机甲格斗游戏：无框架、无图片资源、单文件即开即玩。
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
-![size](https://img.shields.io/github/size/CodeSky0/pixel-mecha-arena/index.html?label=size)
 ![js](https://img.shields.io/badge/JavaScript-100%25-yellow)
+![size](https://img.shields.io/github/size/CodeSky0/pixel-mecha-arena/index.html?label=size)
 
 <!-- 在这里插入游戏截图或 GIF -->
 <!-- ![demo](./docs/demo.gif) -->
