@@ -5,13 +5,13 @@
 > 纯原生 JavaScript + Canvas 实现的像素风机甲格斗游戏：无框架、无图片资源、单文件即开即玩。
 
 ![license](https://img.shields.io/badge/license-MIT-blue)
-![size](https://img.shields.io/github/size/你的用户名/pixel-mecha-arena/index.html?label=size)
+![size](https://img.shields.io/github/size/CodeSky0/pixel-mecha-arena/index.html?label=size)
 ![js](https://img.shields.io/badge/JavaScript-100%25-yellow)
 
 <!-- 在这里插入游戏截图或 GIF -->
 <!-- ![demo](./docs/demo.gif) -->
 
-🎮 **在线试玩 / Play Online**：https://你的用户名.github.io/pixel-mecha-arena/
+🎮 **在线试玩 / Play Online**：https://CodeSky0.github.io/pixel-mecha-arena/
 
 ---
 
@@ -52,7 +52,7 @@
 # 下载 index.html 后用浏览器打开即可
 
 # 方式二：clone 后本地打开
-git clone https://github.com/你的用户名/pixel-mecha-arena.git
+git clone https://github.com/CodeSky0/pixel-mecha-arena.git
 cd pixel-mecha-arena
 open index.html        # macOS；Windows 直接双击文件
 
