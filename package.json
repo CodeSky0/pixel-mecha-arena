@@ -1,0 +1,23 @@
+{
+  "name": "pixel-mecha-arena",
+  "version": "1.0.0",
+  "description": "A retro pixel mecha fighting game powered by Vite 8, TypeScript 7 (strict), and Three.js r185",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "keywords": ["game", "threejs", "vite", "typescript", "pixel-art"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.0"
+  },
+  "dependencies": {
+    "@types/three": "^0.185.3",
+    "three": "^0.185.1"
+  }
+}
